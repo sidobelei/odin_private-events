@@ -3,6 +3,12 @@ class EventsController < ApplicationController
     @events = Event.all
   end
 
+  def show
+    @event = Event.find(params[:id])
+    @host = @event.creator.username
+    puts "hello #{@user}"
+  end
+
   def new
     if user_signed_in?
       @event = current_user.events.build
