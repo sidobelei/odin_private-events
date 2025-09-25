@@ -10,6 +10,8 @@ class User < ApplicationRecord
   validates_format_of :username, with: /^[a-zA-Z0-9_\.]*$/, multiline: true
 
   has_many :events, foreign_key: "creator_id"
+  has_many :attendances, foreign_key: "attendee_id"
+  has_many :attended_events, through: :attendances, source: :event
 
   def login
     @login || self.username || self.email
