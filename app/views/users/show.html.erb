@@ -6,9 +6,31 @@
 </div>
 
 <div>
-    <h3>My Events</h3>
+    <h2>My Events</h2>
 
     <% @events.each do |event| %>
-        <%= link_to event.name, event %>
+        <div>
+            <%= link_to event.name, event %>
+        </div>
     <% end %>
+</div>
+
+<div>
+    <h2>Events To Attend</h2>
+
+    <h3>Past Events</h3>
+        <% past_events = @attended_events.where("date < ?", Date.today) %>
+        <% past_events.each do |past_event| %>
+            <div>
+                <%= link_to past_event.name, past_event %>
+            </div>
+        <% end %>
+
+    <h3>Upcoming Events</h3>
+        <% upcoming_events = @attended_events.where("date >= ?", Date.today) %>
+        <% upcoming_events.each do |upcoming_event| %>
+            <div>
+                <%= link_to upcoming_event.name, upcoming_event %>
+            </div>
+        <% end %>
 </div>
