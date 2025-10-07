@@ -1,12 +1,21 @@
 class EventsController < ApplicationController
   def index
-    @events = Event.all
+    @past_events = Event.past
+    @upcoming_events = Event.upcoming
   end
 
   def show
     @event = Event.find(params[:id])
     @host = @event.creator.username
-    puts "hello #{@user}"
+    @attendees = []
+
+    @event.attendees.each do |attendee|
+      @attendees << attendee.username
+    end
+
+    if user_signed_in?
+       @attendance = current_user.attendances.build
+    end
   end
 
   def new

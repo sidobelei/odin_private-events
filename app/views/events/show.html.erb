@@ -19,3 +19,17 @@
 <h2>
     Date: <%= @event.date %>
 </h2>
+
+<% if user_signed_in? and not @attendees.include?(current_user.username) and @host != current_user.username %>
+    <%= form_with model: @attendance do |form| %>
+        <%= form.hidden_field :attended_event_id, value: @event.id %>
+        <%= form.submit "Attend Event" %>
+    <% end %>
+<% end %>
+
+<h3>
+    Attendees: 
+</h3>
+<% @attendees.each do |attendee| %>
+    <div> <%= attendee %> </div>
+<% end %>

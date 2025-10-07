@@ -9,9 +9,17 @@
 
 <h1>Private Events</h1>
 <div>
-    <% @events.each do |event| %>
+    <h3>Past Events</h3>
+    <% @past_events.each do |past_event| %>
         <div>
-            <%= link_to event.name, event %>
+            <%= link_to past_event.name, past_event %>
+        </div>
+    <% end %>
+
+    <h3>Upcoming Events</h3>
+        <% @upcoming_events.each do |upcoming_event| %>
+        <div>
+            <%= link_to upcoming_event.name, upcoming_event %>
         </div>
     <% end %>
 </div>
