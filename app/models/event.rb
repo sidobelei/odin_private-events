@@ -4,6 +4,7 @@ class Event < ApplicationRecord
   has_many :attendees, through: :attendances
 
   scope :past, -> { where("date < ?", Date.today) }
-
   scope :upcoming, -> { where("date >= ?", Date.today) }
+
+  enum :visibility, [ :private, :public ], prefix: :visibility
 end
