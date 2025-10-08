@@ -12,5 +12,10 @@
     <%= form.label :date %><br/>
     <%= form.datetime_field :date%><br/><br/>
 
+    <%= form.radio_button :visibility, "private" %>
+    <%= form.label :visibility, "Private" %>
+    <%= form.radio_button :visibility, "public" %>
+    <%= form.label :visibility, "Public" %><br/><br/>
+
     <%= form.submit %>
 <% end %>
