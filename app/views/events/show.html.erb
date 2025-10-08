@@ -10,6 +10,9 @@
 <h1>
     <%= @event.name %>
 </h1>
+<% if current_user.username == @host %>
+    <%= link_to "Edit Event", edit_event_path(@event.id) %>
+<% end %>
 <h2>
     Host: <%= @host %>
 </h2>
