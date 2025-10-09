@@ -23,11 +23,13 @@
     Date: <%= @event.date %>
 </h2>
 
-<% if user_signed_in? and not @attendees.include?(current_user.username) and @host != current_user.username %>
-    <%= form_with model: @attendance do |form| %>
+<% if @attend %>
+    <%= form_with model: @attend do |form| %>
         <%= form.hidden_field :attended_event_id, value: @event.id %>
         <%= form.submit "Attend Event" %>
     <% end %>
+<% elsif @not_attend %>
+    <%= button_to "Leave Event", attendance_path(@not_attend.id), method: :delete, data: { turbo_confirm: "Are you sure?" }, params: { attended_event_id: @event.id } %>
 <% end %>
 
 <h3>

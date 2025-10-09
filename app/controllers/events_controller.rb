@@ -13,8 +13,12 @@ class EventsController < ApplicationController
       @attendees << attendee.username
     end
 
-    if user_signed_in?
-       @attendance = current_user.attendances.build
+    if user_signed_in? and @host != current_user.username
+      if not @attendees.include?(current_user.username)
+        @attend = current_user.attendances.build
+      else
+        @not_attend = current_user.attendances.where([ "attended_event_id = ?", params[:id] ]).first
+      end
     end
   end
 
