@@ -32,6 +32,23 @@
     <%= button_to "Leave Event", attendance_path(@not_attend.id), method: :delete, data: { turbo_confirm: "Are you sure?" }, params: { attended_event_id: @event.id } %>
 <% end %>
 
+<% if @invitation %>
+    <h3>Create Invitation</h3>
+    <%= form_with model: @invitation do |form|  %>
+        <%= form.hidden_field :invited_event_id, value: @event.id %>
+        <%= form.label :invitee_username, "Invitee" %><br>
+        <%= form.select :invitee_username, @non_invitees, { include_blank: true } %>
+        <%= form.submit "Invite" %>
+    <% end %>
+
+    <h3>Pending Invitations:</h3>
+    <% if not @invitees.nil? %> 
+        <% @invitees.each do |invitee|%>
+            <div> <%= invitee %> </div>
+        <% end %>
+    <% end %>
+<% end %>
+
 <h3>
     Attendees: 
 </h3>

@@ -13,6 +13,18 @@ class EventsController < ApplicationController
       @attendees << attendee.username
     end
 
+    if user_signed_in? and @host == current_user.username
+      @invitation = @event.invitations.new
+      invited = Invitation.where([ "invited_event_id = ?", @event.id ]).where.not("invitee_id = ?", @event.creator.id).pluck(:invitee_id)
+      @non_invitees = User.where.not([ id: invited ]).where.not([ username: @attendees ]).where.not([ "username = ?", @host ]).pluck(:username)
+
+      invitations = @event.invitations.pending.pluck(:invitee_id)
+      @invitees = []
+      invitations.each do |invitation|
+        @invitees << User.find(invitation).username
+      end
+    end
+
     if user_signed_in? and @host != current_user.username
       if not @attendees.include?(current_user.username)
         @attend = current_user.attendances.build
