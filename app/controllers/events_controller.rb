@@ -69,7 +69,8 @@ class EventsController < ApplicationController
 
   def destroy
     @event = Event.find(params[:id])
-    if @event.destroy
+    @invitation = Invitation.where("invitee_id = ? AND invited_event_id = ?", current_user.id, @event.id).first
+    if @event.destroy && @invitation.destroy
       redirect_to user_path(current_user)
     else
       render :edit, status: :unprocessable_entity
