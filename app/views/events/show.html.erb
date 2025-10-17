@@ -41,7 +41,7 @@
         <%= form.submit "Invite" %>
     <% end %>
 
-    <h3>Pending Invitations:</h3>
+    <h3>Pending Invitees:</h3>
     <% if not @invitees.nil? %> 
         <% @invitees.each do |invitee|%>
             <div> <%= invitee %> </div>

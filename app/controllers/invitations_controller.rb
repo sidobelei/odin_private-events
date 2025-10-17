@@ -10,12 +10,32 @@ class InvitationsController < ApplicationController
   end
 
   def edit
+    @invitation = Invitation.find(params[:id])
+    if current_user.id == @invitation.invitee_id && @invitation.pending?
+      @event = @invitation.invited_event
+      @host = @event.creator.username
+    else
+      redirect_to "/"
+    end
   end
 
   def update
+    @invitation = Invitation.find(params[:id])
+    @attendance = current_user.attendances.build(attended_event_id: @invitation.invited_event_id)
+    if @invitation.update(status: "accepted") && @attendance.save
+      redirect_to event_path(@invitation.invited_event_id)
+    else
+      render :edit, status: :unprocessable_entity
+    end
   end
 
   def destroy
+    @invitation = Invitation.find(params[:id])
+    if @invitation.destroy
+      redirect_to user_path(current_user)
+    else
+      render :edit, status: :unprocessable_entity
+    end
   end
 
   private

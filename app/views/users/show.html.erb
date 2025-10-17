@@ -34,3 +34,13 @@
             </div>
         <% end %>
 </div>
+
+<div>
+    <h2>My Invitations</h2>
+    
+    <% if not @pending_invitations.empty? %>
+        <% @pending_invitations.each do |pending_invitation| %>
+            <%= link_to pending_invitation[:event_name], edit_invitation_path(pending_invitation[:invitation_id].to_i) %>
+        <% end %>
+    <% end %>
+</div>
