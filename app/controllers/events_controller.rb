@@ -1,11 +1,26 @@
 class EventsController < ApplicationController
   def index
-    @past_events = Event.past
-    @upcoming_events = Event.upcoming
+    @past_events = Event.past.and(Event.where(visibility: [ :public ])).to_a
+    @upcoming_events = Event.upcoming.and(Event.where(visibility: [ :public ])).to_a
+
+    if user_signed_in?
+      attending_created_invited_events = Event.where(id: current_user.attended_events.pluck(:id)).or(Event.where(creator_id: current_user.id)).or(Event.where(id: current_user.invited_events.pluck(:id)))
+      attending_created_invited_events.each do |event|
+        if event.date < Date.today && !@past_events.include?(event)
+          @past_events << event
+        elsif event.date >= Date.today && !@upcoming_events.include?(event)
+          @upcoming_events << event
+        end
+      end
+    end
   end
 
   def show
     @event = Event.find(params[:id])
+    attending_created_invited_events = Event.where(id: current_user.attended_events.pluck(:id)).or(Event.where(creator_id: current_user.id)).or(Event.where(id: current_user.invited_events.pluck(:id)))
+    unless @event.visibility_public? || attending_created_invited_events.include?(@event)
+      redirect_to "/"
+    end
     @host = @event.creator.username
     @attendees = []
 
