@@ -23,7 +23,7 @@
     Location: <%= @event.location %>
 </h2>
 <h2>
-    Date: <%= @event.date %>
+    Date: <%= @event.date.to_fs(:long) %>
 </h2>
 
 <% if @attend %>
