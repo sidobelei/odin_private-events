@@ -10,6 +10,9 @@
 <h1>
     <%= @event.name %>
 </h1>
+<div>
+    <%= @event.visibility.capitalize + " Event" %>
+</div><br>
 <% if user_signed_in? && current_user.username == @host %>
     <%= link_to "Edit Event", edit_event_path(@event.id) %>
 <% end %>
