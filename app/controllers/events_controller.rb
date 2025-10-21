@@ -17,8 +17,12 @@ class EventsController < ApplicationController
 
   def show
     @event = Event.find(params[:id])
-    attending_created_invited_events = Event.where(id: current_user.attended_events.pluck(:id)).or(Event.where(creator_id: current_user.id)).or(Event.where(id: current_user.invited_events.pluck(:id)))
-    unless @event.visibility_public? || attending_created_invited_events.include?(@event)
+    if user_signed_in?
+      attending_created_invited_events = Event.where(id: current_user.attended_events.pluck(:id)).or(Event.where(creator_id: current_user.id)).or(Event.where(id: current_user.invited_events.pluck(:id)))
+      unless @event.visibility_public? || attending_created_invited_events.include?(@event)
+        redirect_to "/"
+      end
+    elsif @event.visibility_private?
       redirect_to "/"
     end
     @host = @event.creator.username
